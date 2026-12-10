@@ -23,4 +23,4 @@ License
 MIT
 
 author
-Jonathan Jacob
+Ahmad Alhalawani
