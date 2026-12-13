@@ -1,85 +1,97 @@
-# Carve
+# Carve – Raw Disk File Recovery Tool
 
-A small terminal program that gets files back out of a raw disk image. It reads the raw bytes and ignores the filesystem, so it works even if the file table is broken or the files were deleted. It only reads the image, it never changes it.
+A Python-based file carving tool that recover files from raw disk images without relying on filesystem metadata.
 
-## How it works
+## Description
 
-Every file format starts with a few known bytes. Carve searches the image for them, then reads the file the way its format says. A file only counts if it's complete:
+Carve is a command-line digital forensics tool designed to recover deleted or hidden files from raw disk images.
+Carve search for known file signatures and validates each candidate using its format-specific structure and integrity checks.
+A file is only recovered when it passes its validation requirements:
 
-- **PNG:** every chunk passes its CRC
-- **JPEG:** reaches the end marker
-- **ZIP:** the central directory ends exactly where the end record starts
-- **7z:** both CRCs match
-- **SQLite:** size = page size × page count
-- **MP4:** boxes follow each other up to a mdat and a moov
+- **PNG:**
+- **JPEG:**
+- **ZIP:**
+- **7z:**
+- **SQLite:**
+- **MP4:**
 
-If a file is accepted, the scan continues after its end (so a thumbnail inside a photo isn't counted as a second file). If not, it moves one byte forward.
+When a valid file is found, scanning continues after its end to avoid recovering embedded content as a separate file.
 
-## Supported types
+### Limitations
 
-- **Images:** JPEG, PNG, GIF, BMP, WebP
-- **Documents:** PDF
-- **Archives:** ZIP (shown as docx, xlsx, pptx, apk or jar when it is one), 7z
-- **Databases:** SQLite
-- **Audio/video:** MP4/MOV/M4A, WAV, AVI
-- **Programs:** Windows exe and dll
+- Only contiguous files are recovered.
+- Fragmented files cannot be reconstructed.
+- Partially overwritten files are skipped when validation fails.
+- Original filenames and filesystem timestamps cannot be recovered.
+- Programs with appended installers may be recovered only up to the end of their executable sections.
+- Carve works with disk image files, not directly with live drives.
 
-## Limits
+## Getting Started
 
-- Only files stored in one piece are recovered. Fragmented files are not put back together.
-- Partly overwritten files are skipped (that's why the broken PNG in the demo is skipped).
-- Names and dates are not recovered, because they live in the filesystem.
-- A program with an installer attached after its last section is cut at the end of that section.
-- It works on image files, not live drives. Make an image first with `dd`.
+### Dependencies
 
-## Usage
+- Python 3.x
+- Windows, Linux, or Kali Linux
+- A raw disk image file (IMG or another supported raw image format)
 
-You only need Python 3. Clone the repo and you're ready.
+### Installing
 
-Make the test image (11 hidden files + 1 broken one):
+Clone the repository:
 
+```bash
+git clone https://github.com/YOUR_USERNAME/Carve.git
 ```
+
+```bash
+cd Carve
+```
+
+```bash
 python make_demo.py
 ```
 
-Run Carve:
-
-```
+```bash
 python main.py demo.img
 ```
 
-Recovered files go into the `carved` folder, named like `0001_00005800.jpg`, together with a `report.csv` that has the full hashes.
+### Command-Line Options
 
-![Carve output](screenshots/demo.png)
-
-Each line shows: **offset** (where the file starts), **size**, **type**, **sha256** (first 12 characters) and **details** (image size, pages, entries...). Photos get an extra line with the camera model, the time taken and the GPS position, if they have EXIF. At the end you get a count of files by type.
-
-## Options
-
-| Option | What it does |
+| Option | Description |
 |---|---|
-| `-o` | output folder |
-| `--list` | only list files, write nothing |
-| `-t` | choose types, e.g. `-t jpg,png` |
-| `--align 512` | only accept files that start on a sector |
-| `--min-size` | ignore small files |
+| `-o` | The output directory |
+| `--list` | List detected files without recovering them |
+| `-t` | Select file types to recover |
+| `--align` | Require files to start at a specific alignment |
+| `--min-size` | Ignore files smaller than the specified size |
 
-Example:
+```bash
+python main.py disk.img --list
+```
 
+```bash
+python main.py --help
 ```
-python main.py disk.img -o recovered -t jpg,png --align 512
-```
+
+### Output
+
+- **Offset:** Starting position in the disk image.
+- **Size:** Recovered file size.
+- **Type:** Detected file format.
+- **SHA-256:** First 12 characters of the file hash.
+- **Details:** Format-specific information.
 
 ## Help
 
-- **No files found:** try again without `--align` and `--min-size`. The files might be split up or overwritten.
-- **Too many tiny results:** use `--min-size`.
-- **Want to check first:** use `--list`.
+**No files found:**
 
-Run `python main.py --help` to see everything.
+- Try running without `--align`.
+- Remove the `--min-size` restriction.
+- The files may be fragmented or overwritten.
 
 ## License
 
-MIT, see LICENSE.md.
+This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md) for details.
 
-Author: Ahmad Alhalawani
+## Author
+
+**Ahmad Alhalawani**
