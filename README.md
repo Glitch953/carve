@@ -1,12 +1,12 @@
-# Carve – Raw Disk File Recovery Tool
+# Carve
 
-A Python-based tool for file carving file recover files from raw disk images.
+A Python-based tool it use for craving the raw disk.
 
 ## Description
 
-Carve is a digital forensics tool designed to recover or deleted or hidden files from raw disk images.
-Carve search for known file signatures or validates each candidate.
-The type of Files can recover is :
+Crave is a tool its based in python its a tool help the digital forensics to recover and the deleted or the hidden files.
+its search and find them from the raw disk images its use to find the signatures of te file.
+The type of the files ca recover it :
 
 - **PNG:**
 - **JPEG:**
@@ -14,21 +14,16 @@ The type of Files can recover is :
 - **7z:**
 - **SQLite:**
 - **MP4:**
+ 
+### Things The Tool Cant Make it 
 
-When a valid file is found scanning continues after its end torecovering it 
+- The a part files cant rebulid it.
+- If the prosees faild if he search for the file he will skipped.
+- Cant to recovered the original filename and the excatel time.
+- The Programs with a installers cant recovered only if there some sections are still working.
+- Carve works with disk image files, not with a live disk like a hard disk or ssd.
 
-### Limitations
-
-- Only the files are with the same folder are recovered.
-- The a part files (Fragmented) cant rebulid it.
-- The validation fails are skipped.
-- Cant to recovered the original filename and the original time.
-- The Programs with a installers cant recovered only if there a executable sections
-- Carve works with disk image files, not with a live disk.
-
-## Getting Started
-
-### Dependencies
+### OS Can Run It
 
 - Python 3.x
 - Windows, Linux, or Kali Linux
@@ -61,7 +56,7 @@ python main.py demo.img
 | `-o` | The output type |
 | `--list` | List found files without recovering them |
 | `-t` | Select file type to recover it |
-| `--align` | Need files to start at a specific  |
+| `--align` | Need files to start at a specific thing  |
 | `--min-size` | It Ignore files smaller than the specified size |
 
 ```bash
@@ -72,21 +67,14 @@ python main.py disk.img --list
 python main.py --help
 ```
 
-### Output
-
-- **Offset:** Starting position in the disk image.
-- **Size:** Know the file size.
-- **Type:** Detected file type.
-- **SHA-256:** First 12 characters of the file hash.
-- **Details:** A specific information.
 
 ## Help
 
 **No files found:**
 
-- Try running without `--align`.
-- Remove the `--min-size` restriction.
-- The files may be overwritten.
+- Try to run it without the `--align`.
+- Remove the `--min-size`.
+- The files can be overwritten.
 
 ## License
 
