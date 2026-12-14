@@ -4,9 +4,9 @@ A Python-based tool it use for craving the raw disk.
 
 ## Description
 
-Crave is a tool its based in python its a tool help the digital forensics to recover and the deleted or the hidden files.
+Crave is a tool its based in python its a tool help, the digital forensics to recover and the deleted or the hidden files.
 its search and find them from the raw disk images its use to find the signatures of te file.
-The type of the files ca recover it :
+The type of the files ca recover it:
 
 - **PNG:**
 - **JPEG:**
@@ -29,7 +29,7 @@ The type of the files ca recover it :
 - Windows, Linux, or Kali Linux
 - A raw disk image file
 
-### Installing
+### Downloading
 
 Clone the repository:
 
@@ -49,14 +49,14 @@ python make_demo.py
 python main.py demo.img
 ```
 
-### Command-Line Options
+### CLI Options
 
 | Option | Description |
 |---|---|
 | `-o` | The output type |
-| `--list` | List found files without recovering them |
-| `-t` | Select file type to recover it |
-| `--align` | Need files to start at a specific thing  |
+| `--list` | List let you to see the files without recovering them |
+| `-t` | You Can use it to Select file type to recover it |
+| `--align` | Here you Need files to start at a specific thing  |
 | `--min-size` | It Ignore files smaller than the specified size |
 
 ```bash
